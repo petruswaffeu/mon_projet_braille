@@ -1,10 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braille App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">⠿</span>
+                <div class="logo-text">
+                    <h1>Braille<span>App</span></h1>
+                    <p>Traduction texte ↔ Braille</p>
+                </div>
+            </div>
+            <p class="tagline">
+                🌍 Un outil accessible pour tous — voyants et non-voyants
+            </p>
+        </div>
+    </header>
+
+    <!-- BANNIÈRE INFO -->
+    <div class="info-banner">
+        <span>♿</span>
+        <p>Cette application convertit instantanément le texte en <strong>Braille Unicode</strong> et inversement.</p>
+    </div>
+
+    <main>
+
+        <!-- SECTION 1 : Texte → Braille -->
+        <section class="card card-blue">
+            <div class="card-icon">✍️</div>
+            <div class="card-header">
+                <span class="card-num">01</span>
+                <h2>Texte <span class="arrow">→</span> Braille</h2>
+            </div>
+            <p class="card-desc">
+                Saisissez n'importe quel texte ci-dessous pour obtenir
+                sa traduction en caractères Braille.
+            </p>
+
+            <form action="/translate" method="POST" class="form-group">
+                <div class="input-wrapper">
+                    <label for="input-texte">Votre texte</label>
+                    <input
+                        type="text"
+                        name="texte"
+                        id="input-texte"
+                        placeholder="Ex : bonjour, merci, braille..."
+                        autocomplete="off"
+                        aria-label="Texte à traduire en Braille"
+                    >
+                </div>
+                <button type="submit" class="btn btn-blue">
+                    <span>Traduire</span> →
+                </button>
+            </form>
+
+            {% if resultat_braille %}
+            <div class="result-box visible" id="result-braille">
+                <span class="result-label">👁 Résultat en Braille</span>
+                <p class="result-text braille">{{ resultat_braille }}</p>
+                <p class="result-hint">💡 Ces symboles représentent les points Braille en Unicode.</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- SÉPARATEUR -->
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">↕</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- SECTION 2 : Braille → Texte -->
+        <section class="card card-violet">
+            <div class="card-icon">🔤</div>
+            <div class="card-header">
+                <span class="card-num">02</span>
+                <h2>Braille <span class="arrow">→</span> Texte</h2>
+            </div>
+            <p class="card-desc">
+                Collez des caractères Braille ci-dessous pour les
+                reconvertir en texte lisible.
+            </p>
+
+            <form action="/reverse" method="POST" class="form-group">
+                <div class="input-wrapper">
+                    <label for="input-braille">Votre Braille</label>
+                    <input
+                        type="text"
+                        name="braille"
+                        id="input-braille"
+                        placeholder="Ex : ⠃⠕⠝⠚⠕⠥⠗"
+                        autocomplete="off"
+                        aria-label="Braille à convertir en texte"
+                    >
+                </div>
+                <button type="submit" class="btn btn-violet">
+                    <span>Convertir</span> →
+                </button>
+            </form>
+
+            {% if resultat_texte %}
+            <div class="result-box visible" id="result-texte">
+                <span class="result-label">📖 Résultat en texte</span>
+                <p class="result-text">{{ resultat_texte }}</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- SECTION INFO BRAILLE -->
+        <section class="info-card">
+            <h3>🧠 Le saviez-vous ?</h3>
+            <p>
+                Le <strong>Braille</strong> est un système d'écriture tactile inventé par
+                <strong>Louis Braille</strong> en 1824. Chaque caractère est formé
+                de 6 points disposés en 2 colonnes de 3.
+            </p>
+            <div class="braille-demo">
+                <div class="braille-cell">
+                    <span class="cell-char">a</span>
+                    <span class="cell-braille">⠁</span>
+                </div>
+                <div class="braille-cell">
+                    <span class="cell-char">b</span>
+                    <span class="cell-braille">⠃</span>
+                </div>
+                <div class="braille-cell">
+                    <span class="cell-char">c</span>
+                    <span class="cell-braille">⠉</span>
+                </div>
+                <div class="braille-cell">
+                    <span class="cell-char">d</span>
+                    <span class="cell-braille">⠙</span>
+                </div>
+                <div class="braille-cell">
+                    <span class="cell-char">e</span>
+                    <span class="cell-braille">⠑</span>
+                </div>
+                <div class="braille-cell">
+                    <span class="cell-char">f</span>
+                    <span class="cell-braille">⠋</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>✦ BrailleApp — Accessibilité pour tous ✦</p>
+        <p class="footer-sub">Développé avec Flask · Python · Unicode Braille</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
