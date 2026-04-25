@@ -9,7 +9,6 @@
 </head>
 <body>
 
-    <!-- HEADER -->
     <header>
         <div class="header-inner">
             <div class="logo">
@@ -19,21 +18,21 @@
                     <p>Traduction texte ↔ Braille</p>
                 </div>
             </div>
-            <p class="tagline">
-                🌍 Un outil accessible pour tous — voyants et non-voyants
-            </p>
+            <p class="tagline">🌍 Un outil accessible pour tous</p>
         </div>
     </header>
 
-    <!-- BANNIÈRE INFO -->
     <div class="info-banner">
         <span>♿</span>
-        <p>Cette application convertit instantanément le texte en <strong>Braille Unicode</strong> et inversement.</p>
+        <p>Convertissez du texte en <strong>Braille Unicode</strong>,
+           importez un fichier ou écoutez la lecture vocale.</p>
     </div>
 
     <main>
 
-        <!-- SECTION 1 : Texte → Braille -->
+        <!-- ══════════════════════════════
+             SECTION 1 : Texte → Braille
+        ══════════════════════════════ -->
         <section class="card card-blue">
             <div class="card-icon">✍️</div>
             <div class="card-header">
@@ -41,8 +40,7 @@
                 <h2>Texte <span class="arrow">→</span> Braille</h2>
             </div>
             <p class="card-desc">
-                Saisissez n'importe quel texte ci-dessous pour obtenir
-                sa traduction en caractères Braille.
+                Saisissez un texte pour obtenir sa traduction en Braille.
             </p>
 
             <form action="/translate" method="POST" class="form-group">
@@ -52,33 +50,45 @@
                         type="text"
                         name="texte"
                         id="input-texte"
-                        placeholder="Ex : bonjour, merci, braille..."
+                        placeholder="Ex : bonjour, merci..."
                         autocomplete="off"
-                        aria-label="Texte à traduire en Braille"
                     >
                 </div>
-                <button type="submit" class="btn btn-blue">
-                    <span>Traduire</span> →
-                </button>
+                <button type="submit" class="btn btn-blue">Traduire →</button>
             </form>
 
             {% if resultat_braille %}
-            <div class="result-box visible" id="result-braille">
-                <span class="result-label">👁 Résultat en Braille</span>
-                <p class="result-text braille">{{ resultat_braille }}</p>
-                <p class="result-hint">💡 Ces symboles représentent les points Braille en Unicode.</p>
+            <div class="result-box visible">
+                <span class="result-label">👁 Résultat Braille</span>
+
+                {% if texte_fichier %}
+                <p class="result-hint">📄 Texte du fichier : {{ texte_fichier[:80] }}...</p>
+                {% endif %}
+
+                <p class="result-text braille" id="braille-output">
+                    {{ resultat_braille }}
+                </p>
+
+                <!-- Bouton lire le texte source à voix haute -->
+                {% if texte_fichier %}
+                <button class="btn btn-speak"
+                        onclick="lireTexte('{{ texte_fichier }}')">
+                    🔊 Lire le texte du fichier
+                </button>
+                {% endif %}
             </div>
             {% endif %}
         </section>
 
-        <!-- SÉPARATEUR -->
         <div class="divider">
             <div class="divider-line"></div>
             <span class="divider-icon">↕</span>
             <div class="divider-line"></div>
         </div>
 
-        <!-- SECTION 2 : Braille → Texte -->
+        <!-- ══════════════════════════════
+             SECTION 2 : Braille → Texte
+        ══════════════════════════════ -->
         <section class="card card-violet">
             <div class="card-icon">🔤</div>
             <div class="card-header">
@@ -86,8 +96,7 @@
                 <h2>Braille <span class="arrow">→</span> Texte</h2>
             </div>
             <p class="card-desc">
-                Collez des caractères Braille ci-dessous pour les
-                reconvertir en texte lisible.
+                Collez des caractères Braille pour les reconvertir en texte.
             </p>
 
             <form action="/reverse" method="POST" class="form-group">
@@ -99,63 +108,77 @@
                         id="input-braille"
                         placeholder="Ex : ⠃⠕⠝⠚⠕⠥⠗"
                         autocomplete="off"
-                        aria-label="Braille à convertir en texte"
                     >
                 </div>
-                <button type="submit" class="btn btn-violet">
-                    <span>Convertir</span> →
-                </button>
+                <button type="submit" class="btn btn-violet">Convertir →</button>
             </form>
 
             {% if resultat_texte %}
-            <div class="result-box visible" id="result-texte">
-                <span class="result-label">📖 Résultat en texte</span>
+            <div class="result-box visible">
+                <span class="result-label">📖 Résultat texte</span>
                 <p class="result-text">{{ resultat_texte }}</p>
+
+                <!-- Bouton lire le résultat à voix haute -->
+                <button class="btn btn-speak"
+                        onclick="lireTexte('{{ resultat_texte }}')">
+                    🔊 Lire à voix haute
+                </button>
             </div>
             {% endif %}
         </section>
 
-        <!-- SECTION INFO BRAILLE -->
-        <section class="info-card">
-            <h3>🧠 Le saviez-vous ?</h3>
-            <p>
-                Le <strong>Braille</strong> est un système d'écriture tactile inventé par
-                <strong>Louis Braille</strong> en 1824. Chaque caractère est formé
-                de 6 points disposés en 2 colonnes de 3.
-            </p>
-            <div class="braille-demo">
-                <div class="braille-cell">
-                    <span class="cell-char">a</span>
-                    <span class="cell-braille">⠁</span>
-                </div>
-                <div class="braille-cell">
-                    <span class="cell-char">b</span>
-                    <span class="cell-braille">⠃</span>
-                </div>
-                <div class="braille-cell">
-                    <span class="cell-char">c</span>
-                    <span class="cell-braille">⠉</span>
-                </div>
-                <div class="braille-cell">
-                    <span class="cell-char">d</span>
-                    <span class="cell-braille">⠙</span>
-                </div>
-                <div class="braille-cell">
-                    <span class="cell-char">e</span>
-                    <span class="cell-braille">⠑</span>
-                </div>
-                <div class="braille-cell">
-                    <span class="cell-char">f</span>
-                    <span class="cell-braille">⠋</span>
-                </div>
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">↕</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- ══════════════════════════════
+             SECTION 3 : Import fichier
+        ══════════════════════════════ -->
+        <section class="card card-green">
+            <div class="card-icon">📂</div>
+            <div class="card-header">
+                <span class="card-num">03</span>
+                <h2>Importer un fichier <span class="arrow">→</span> Braille</h2>
             </div>
+            <p class="card-desc">
+                Importez un fichier <strong>.txt</strong> pour traduire
+                automatiquement son contenu en Braille.
+            </p>
+
+            <form action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="form-group">
+                <div class="input-wrapper">
+                    <label for="fichier">Fichier texte (.txt uniquement)</label>
+                    <input
+                        type="file"
+                        name="fichier"
+                        id="fichier"
+                        accept=".txt"
+                    >
+                </div>
+                <button type="submit" class="btn btn-green">
+                    📤 Traduire le fichier
+                </button>
+            </form>
+
+            <!-- Message d'erreur si mauvais fichier -->
+            {% if erreur_upload %}
+            <div class="result-box visible error-box">
+                <span class="result-label">⚠️ Erreur</span>
+                <p class="result-text">{{ erreur_upload }}</p>
+            </div>
+            {% endif %}
         </section>
 
     </main>
 
     <footer>
         <p>✦ BrailleApp — Accessibilité pour tous ✦</p>
-        <p class="footer-sub">Développé avec Flask · Python · Unicode Braille</p>
+        <p class="footer-sub">Flask · Python · Unicode Braille · pyttsx3</p>
     </footer>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>

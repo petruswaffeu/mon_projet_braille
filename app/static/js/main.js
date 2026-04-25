@@ -1,30 +1,52 @@
-// Fait défiler doucement vers le résultat après soumission du formulaire
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Récupère les deux boîtes de résultat
-    var resultBraille = document.getElementById("result-braille");
-    var resultTexte   = document.getElementById("result-texte");
-
-    // Si un résultat Braille est visible, on défile vers lui
-    if (resultBraille && resultBraille.classList.contains("visible")) {
-        resultBraille.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Défile vers le résultat visible au chargement
+    var boites = document.querySelectorAll(".result-box.visible");
+    if (boites.length > 0) {
+        boites[boites.length - 1].scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
     }
 
-    // Si un résultat texte est visible, on défile vers lui
-    if (resultTexte && resultTexte.classList.contains("visible")) {
-        resultTexte.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Affiche le nom du fichier sélectionné
+    var inputFichier = document.getElementById("fichier");
+    if (inputFichier) {
+        inputFichier.addEventListener("change", function () {
+            var nom = this.files[0] ? this.files[0].name : "Aucun fichier";
+            var label = this.previousElementSibling;
+            if (label) {
+                label.textContent = "📄 Fichier sélectionné : " + nom;
+            }
+        });
     }
-
-    // Efface le champ input si la page revient avec un résultat
-    var inputTexte   = document.getElementById("input-texte");
-    var inputBraille = document.getElementById("input-braille");
-
-    if (resultBraille && resultBraille.classList.contains("visible") && inputTexte) {
-        inputTexte.value = "";
-    }
-
-    if (resultTexte && resultTexte.classList.contains("visible") && inputBraille) {
-        inputBraille.value = "";
-    }
-
 });
+
+// Envoie le texte au backend pour lecture vocale
+function lireTexte(texte) {
+    var boutons = document.querySelectorAll(".btn-speak");
+    boutons.forEach(function(b) {
+        b.textContent = "⏳ Lecture en cours...";
+        b.disabled = true;
+    });
+
+    fetch("/speak", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ texte: texte })
+    })
+    .then(function(response) { return response.json(); })
+    .then(function(data) {
+        boutons.forEach(function(b) {
+            b.textContent = "🔊 Lire à voix haute";
+            b.disabled = false;
+        });
+    })
+    .catch(function(erreur) {
+        boutons.forEach(function(b) {
+            b.textContent = "❌ Erreur";
+            b.disabled = false;
+        });
+        console.error("Erreur :", erreur);
+    });
+}

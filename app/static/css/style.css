@@ -461,3 +461,95 @@ footer {
     .logo-text h1 { font-size: 1.5rem; }
     .result-text.braille { font-size: 1.3rem; letter-spacing: 4px; }
 }
+.btn-speak {
+    margin-top: 14px;
+    height: 44px;
+    padding: 0 22px;
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1.5px solid #bbf7d0;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-speak:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
+}
+
+.btn-speak:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+/* ── Carte verte (import fichier) ── */
+.card-green {
+    border-top: 4px solid #22c55e;
+}
+
+.card-green .input-wrapper input:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+    background: var(--white);
+}
+
+/* ── Input type file ── */
+input[type="file"] {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg-page);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #22c55e;
+}
+
+/* ── Bouton vert ── */
+.btn-green {
+    background: #22c55e;
+    color: var(--white);
+}
+
+/* ── Bouton vocal ── */
+.btn-speak {
+    margin-top: 14px;
+    height: 44px;
+    padding: 0 22px;
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1.5px solid #bbf7d0;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-speak:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
+}
+
+.btn-speak:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Boîte erreur ── */
+.error-box {
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+}
